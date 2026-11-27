@@ -31,6 +31,9 @@ def test_export_en_pdf(tmp_path: Path) -> None:
     text = "\n".join(page.extract_text() for page in reader.pages)
     assert "ho hai nghia" in text.lower()
     assert "dynamics 365" in text.lower()
+    assert "SQL2ERD" in text
+    assert "Personal Engineering Wiki" in text
+    assert "WebAssembly (Rust)" in text
     assert "Print / PDF" not in text
     assert "yooz" not in text.lower()
     assert len(reader.pages) > 0
@@ -49,6 +52,9 @@ def test_export_vi_pdf(tmp_path: Path) -> None:
     text = "\n".join(page.extract_text() for page in reader.pages)
     assert "hồ hải nghĩa" in text.lower()
     assert "dynamics 365" in text.lower()
+    assert "SQL2ERD" in text
+    assert "Wiki Kỹ thuật Cá nhân" in text
+    assert "WebAssembly (Rust)" in text
     assert "In / Xuất PDF" not in text
     assert len(reader.pages) > 0
     for i, page in enumerate(reader.pages):
