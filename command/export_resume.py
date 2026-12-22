@@ -172,6 +172,9 @@ def main() -> None:
                     page-break-inside: avoid !important;
                     break-inside: avoid !important;
                 }
+                .teaching-grid {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+                }
                 .tech-pill-row {
                     background: #f4f4f5 !important;
                     border: 1px solid #e4e4e7 !important;
