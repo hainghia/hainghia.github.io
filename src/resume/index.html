@@ -358,6 +358,14 @@
       display: inline-block;
     }
 
+    ul.bullet-points code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: var(--bg-pill);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
     /* MENTORSHIP / TEACHING */
     .teaching-grid {
       display: grid;
@@ -667,7 +675,7 @@
           <strong>Vendor-Neutral IaC & ISO 27001:</strong> Avoid vendor lock-in using OpenTofu, Terragrunt, and rootless Podman/OCI containers. Implement Zero-Trust, Managed Identities, and least-privilege access aligned with ISO/IEC 27001 compliance.
         </div>
         <div class="philosophy-item">
-          <strong>AI Harness Control &amp; Token Economics:</strong> Enforce agent reliability in the surrounding environment (hooks, path guards, real exit-0 verifiers) rather than prompt text alone; align model capabilities with reasoning effort, apply measured ablation against metric gaming (Goodhart), and optimize token ROI.
+          <strong>AI Workflows &amp; Harness Governance:</strong> Build structured engineering pipelines with Multi-Agent Systems (MAS) and MCP. Enforce reliability through environment-level guardrails and runtime verification rather than prompt-only rules; align tasks with model capabilities and optimize context budgets for measurable ROI.
         </div>
       </div>
     </div>
@@ -693,11 +701,11 @@
       </tr>
       <tr>
         <td class="cat-name">AI Systems & Workflows</td>
-        <td class="cat-content">Agent Harness Engineering (Hooks, Execution Gates, File-Path Guards), Multi-Agent Systems (MAS), Model Context Protocol (MCP), Spec-Driven Development, Execution-Based Verification (Exit-0 Verifiers), Measured Ablation &amp; Anti-Goodhart Metrics, Knowledge Lifecycle (Distill → Prune → Periodic Digest), Model-Task Alignment &amp; Token Economics (Claude, GPT, Gemini, Local SLMs), Trajectory Evaluation, Human-in-the-Loop Verification</td>
+        <td class="cat-content">Agent Harness Engineering, Defense-in-Depth Guardrails (Hooks &amp; Runtime Verification Gates), Multi-Agent Systems (MAS), Model Context Protocol (MCP), Spec-Driven Development, Knowledge Lifecycle &amp; Context Hygiene, Eval-Driven Simplification, Model-Task Alignment &amp; Token Economics (Claude, GPT, Gemini, Local SLMs), Trajectory Evaluation, Human-in-the-Loop Verification</td>
       </tr>
       <tr>
         <td class="cat-name">Testing & CI/CD</td>
-        <td class="cat-content">Azure DevOps Pipelines, GitHub Actions, GitLab CI/CD, DevSecOps Security Scanning, Causal Root-Cause Analysis (SCM &amp; Controlled Intervention), xUnit, Moq, Azurite, Pest, PHPUnit, Jest, Pytest, Polly Resilience</td>
+        <td class="cat-content">Azure DevOps Pipelines, GitHub Actions, GitLab CI/CD, DevSecOps Security Scanning, xUnit, Moq, Azurite, Pest, PHPUnit, Jest, Pytest, Polly Resilience</td>
       </tr>
       <tr>
         <td class="cat-name">Developer Tools &amp; Documentation</td>
@@ -733,8 +741,8 @@
         </div>
         <ul class="bullet-points">
           <li><strong>Architecture & Leadership:</strong> Authored Basic Design, HLD, LLD; established core architecture, base repository, coding standards, and led sprint delivery for 8 engineers.</li>
-          <li><strong>Automated Submit Flow:</strong> Designed event-driven pipeline where Lasernet exports invoices (PDF/A-3 and Factur-X XML) to Azure Blob Storage, triggering Event Grid $\rightarrow$ Azure Service Bus queue (`einvoice-blob-events`). Azure Functions (.NET 8 isolated worker) processes in parallel, verifies SHA-256 hash, authenticates via OAuth 2.0 PKCE with refresh token rotation, submits to PDP Partner API, and synchronizes status back to D365 F&O.</li>
-          <li><strong>Lifecycle Webhook Ingestion:</strong> Built high-resilience HTTP Functions receiving status webhooks; implemented constant-time HMAC-SHA256 signature verification; enqueued into Azure Service Bus session queue (`einvoice-lifecycle`) for strict order preservation, deduplication, and DLQ handling.</li>
+          <li><strong>Automated Submit Flow:</strong> Designed event-driven pipeline where Lasernet exports invoices (PDF/A-3 and Factur-X XML) to Azure Blob Storage, triggering Event Grid &rarr; Azure Service Bus queue (<code>einvoice-blob-events</code>). Azure Functions (.NET 8 isolated worker) processes in parallel, verifies SHA-256 hash, authenticates via OAuth 2.0 PKCE with refresh token rotation, submits to PDP Partner API, and synchronizes status back to D365 F&O.</li>
+          <li><strong>Lifecycle Webhook Ingestion:</strong> Built high-resilience HTTP Functions receiving status webhooks; implemented constant-time HMAC-SHA256 signature verification; enqueued into Azure Service Bus session queue (<code>einvoice-lifecycle</code>) for strict order preservation, deduplication, and DLQ handling.</li>
           <li><strong>Directory Sync & Fallback Polling:</strong> Created Timer-triggered Functions for automated periodic status reconciliation and directory synchronization between D365 OData and PDP Directory API.</li>
           <li><strong>Zero-Trust Cloud IaC:</strong> Automated 100% of Azure infrastructure across LAB, DEV, and PROD using Bicep IaC with User-Assigned Managed Identity and Key Vault references, eliminating connection strings. Configured Azure DevOps CI/CD.</li>
           <li><strong>Resilience & Testing:</strong> Applied Polly policies (exponential backoff, jitter, Retry-After compliance); engineered test suites with xUnit, Moq, Azurite emulator, Service Bus emulator, and MockServer for E2E verification.</li>
@@ -1109,7 +1117,7 @@
       <div class="project-top-row">
         <span class="project-name">AI Agent Harness (private repository)</span>
       </div>
-      <div class="project-desc">Built an engineering harness for coding agents in a multi-language monorepo: enforces environment-level controls (shared-knowledge MCP server, command/quality hooks, file-path guards, cross-session task state, and completion gates requiring real exit-0 verifiers rather than static code review); accounts for static-analysis limits (Rice's theorem) by pairing approximate guards with runtime verification, applies measured ablation against metric gaming (Goodhart), and operates a knowledge lifecycle (distill lessons into living docs, prune stale records, and roll up monthly digests).</div>
+      <div class="project-desc">Built an environment-level harness for coding agents in a multi-language monorepo: an MCP server with structured knowledge lifecycle (distilling lessons into skills/docs and pruning stale context), defense-in-depth hooks and path/command guards, cross-session/cross-tool task state, mandatory runtime verification gates requiring real build/test execution evidence before completion, and empirical evaluation to avoid redundant rules or proxy metrics.</div>
     </div>
     <div class="project-entry">
       <div class="project-top-row">
