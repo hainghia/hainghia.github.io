@@ -667,7 +667,7 @@
           <strong>Vendor-Neutral IaC & ISO 27001:</strong> Avoid vendor lock-in using OpenTofu, Terragrunt, and rootless Podman/OCI containers. Implement Zero-Trust, Managed Identities, and least-privilege access aligned with ISO/IEC 27001 compliance.
         </div>
         <div class="philosophy-item">
-          <strong>AI Workflows & Cost Optimization:</strong> Build structured engineering pipelines with Multi-Agent Systems (MAS) and MCP. Align tasks with model capabilities and reasoning effort; optimize context budgets and token costs to deliver measurable ROI.
+          <strong>AI Harness Control &amp; Token Economics:</strong> Enforce agent reliability in the surrounding environment (hooks, path guards, real exit-0 verifiers) rather than prompt text alone; align model capabilities with reasoning effort, apply measured ablation against metric gaming (Goodhart), and optimize token ROI.
         </div>
       </div>
     </div>
@@ -693,11 +693,11 @@
       </tr>
       <tr>
         <td class="cat-name">AI Systems & Workflows</td>
-        <td class="cat-content">Multi-Agent Systems (MAS), Model Context Protocol (MCP), Spec-Driven Development, Model-Task Alignment & Reasoning Effort Tuning, Context Budgeting & Token Economics (Cost-Performance ROI across Claude, GPT, Gemini, Local SLMs), Trajectory Evaluation, Human-in-the-Loop Verification</td>
+        <td class="cat-content">Agent Harness Engineering (Hooks, Execution Gates, File-Path Guards), Multi-Agent Systems (MAS), Model Context Protocol (MCP), Spec-Driven Development, Execution-Based Verification (Exit-0 Verifiers), Measured Ablation &amp; Anti-Goodhart Metrics, Knowledge Lifecycle (Distill → Prune → Periodic Digest), Model-Task Alignment &amp; Token Economics (Claude, GPT, Gemini, Local SLMs), Trajectory Evaluation, Human-in-the-Loop Verification</td>
       </tr>
       <tr>
         <td class="cat-name">Testing & CI/CD</td>
-        <td class="cat-content">Azure DevOps Pipelines, GitHub Actions, GitLab CI/CD, DevSecOps Security Scanning, xUnit, Moq, Azurite, Pest, PHPUnit, Jest, Pytest, Polly Resilience</td>
+        <td class="cat-content">Azure DevOps Pipelines, GitHub Actions, GitLab CI/CD, DevSecOps Security Scanning, Causal Root-Cause Analysis (SCM &amp; Controlled Intervention), xUnit, Moq, Azurite, Pest, PHPUnit, Jest, Pytest, Polly Resilience</td>
       </tr>
       <tr>
         <td class="cat-name">Developer Tools &amp; Documentation</td>
@@ -1109,7 +1109,7 @@
       <div class="project-top-row">
         <span class="project-name">AI Agent Harness (private repository)</span>
       </div>
-      <div class="project-desc">Built the working environment for coding agents in a multi-language monorepo: an MCP server for shared knowledge, hooks that check commands and code quality, task state that carries over between sessions and AI tools, and a gate that blocks completion without test evidence.</div>
+      <div class="project-desc">Built an engineering harness for coding agents in a multi-language monorepo: enforces environment-level controls (shared-knowledge MCP server, command/quality hooks, file-path guards, cross-session task state, and completion gates requiring real exit-0 verifiers rather than static code review); accounts for static-analysis limits (Rice's theorem) by pairing approximate guards with runtime verification, applies measured ablation against metric gaming (Goodhart), and operates a knowledge lifecycle (distill lessons into living docs, prune stale records, and roll up monthly digests).</div>
     </div>
     <div class="project-entry">
       <div class="project-top-row">

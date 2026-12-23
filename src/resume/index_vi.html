@@ -667,7 +667,7 @@
           <strong>Hạ tầng Độc lập & Chuẩn ISO 27001:</strong> Tránh phụ thuộc nhà cung cấp bằng OpenTofu, Terragrunt và runtime container Podman (rootless OCI). Áp dụng mô hình Zero-Trust, định danh Managed Identity và phân quyền tối thiểu (least privilege) theo chuẩn ISO/IEC 27001.
         </div>
         <div class="philosophy-item">
-          <strong>Quy trình AI & Cân đối Chi phí:</strong> Xây dựng workflow kỹ thuật kết hợp Multi-Agent Systems (MAS) và MCP. Hiểu rõ thế mạnh từng model và mức effort để phân bổ tác vụ hợp lý; tối ưu context window và chi phí token nhằm đạt hiệu quả đầu tư (ROI) thiết thực.
+          <strong>Kiểm soát Môi trường AI &amp; Cân đối Chi phí:</strong> Đặt kiểm soát ở môi trường quanh AI agent (hook, guard đường dẫn, verifier chạy thật trả exit 0) thay vì chỉ dựa vào prompt; phân bổ model theo mức effort, cắt gọt quy trình có đo lường chống chạy theo con số (Goodhart) và tối ưu ROI chi phí token.
         </div>
       </div>
     </div>
@@ -693,11 +693,11 @@
       </tr>
       <tr>
         <td class="cat-name">Hệ thống AI & Quy trình Kỹ nghệ</td>
-        <td class="cat-content">Hệ thống Đa Tác nhân (MAS), Model Context Protocol (MCP), Spec-Driven AI SDLC, Phân định Tác vụ theo Model & Cân bằng Reasoning Effort, Quản trị Ngân sách Context & Kinh tế học Token (Tối ưu ROI qua Claude, GPT, Gemini, Local SLMs), Đánh giá Trajectory, Kiểm chứng Con người (Human-in-the-Loop)</td>
+        <td class="cat-content">Agent Harness Engineering (Hook, Cổng Kiểm chứng, Guard Đường dẫn Tệp), Hệ thống Đa Tác nhân (MAS), Model Context Protocol (MCP), Spec-Driven AI SDLC, Nghiệm thu Chạy thật (Exit-0 Verifiers), Cắt gọt Có Đo lường &amp; Chống Luật Goodhart, Vòng đời Tri thức (Chưng cất → Xóa bản cũ → Digest Định kỳ), Quản trị Context &amp; Kinh tế học Token (Claude, GPT, Gemini, Local SLMs), Đánh giá Trajectory, Kiểm chứng Con người (Human-in-the-Loop)</td>
       </tr>
       <tr>
         <td class="cat-name">Kiểm thử & CI/CD</td>
-        <td class="cat-content">Azure DevOps Pipelines, GitHub Actions, GitLab CI/CD, DevSecOps Security Scanning, xUnit, Moq, Azurite, Pest, PHPUnit, Jest, Pytest, Thư viện phục hồi Polly</td>
+        <td class="cat-content">Azure DevOps Pipelines, GitHub Actions, GitLab CI/CD, DevSecOps Security Scanning, Phân tích Nguyên nhân Gốc Nhân quả (SCM &amp; Thực nghiệm Can thiệp), xUnit, Moq, Azurite, Pest, PHPUnit, Jest, Pytest, Thư viện phục hồi Polly</td>
       </tr>
       <tr>
         <td class="cat-name">Công cụ &amp; Tài liệu Kỹ thuật</td>
@@ -1109,7 +1109,7 @@
       <div class="project-top-row">
         <span class="project-name">Harness cho AI Agent (repository riêng tư)</span>
       </div>
-      <div class="project-desc">Xây dựng môi trường làm việc cho AI coding agent trong monorepo nhiều ngôn ngữ: MCP server cung cấp tri thức dùng chung, hook kiểm tra lệnh và chất lượng mã, trạng thái công việc giữ được giữa các phiên và các công cụ AI, cùng cổng chặn báo hoàn thành khi thiếu bằng chứng kiểm thử.</div>
+      <div class="project-desc">Xây dựng môi trường làm việc (harness) cho AI coding agent trong monorepo nhiều ngôn ngữ: đặt kiểm soát ở tầng môi trường (MCP server tri thức dùng chung, hook kiểm lệnh và chất lượng mã, guard đường dẫn tệp, trạng thái công việc xuyên phiên, cổng chặn báo hoàn thành khi verifier chạy thật chưa trả exit 0); vận dụng giới hạn phân tích tĩnh (định lý Rice) để kết hợp lớp chặn gần đúng với kiểm chứng chạy thật, cắt gọt hướng dẫn có đo lường chống chạy theo chỉ số bề mặt (Goodhart) và vận hành vòng đời tri thức (chưng cất vào tài liệu sống, xóa bản cũ, gộp digest theo tháng).</div>
     </div>
     <div class="project-entry">
       <div class="project-top-row">
