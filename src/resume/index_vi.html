@@ -689,7 +689,7 @@
       </tr>
       <tr>
         <td class="cat-name">Đám mây & Hạ tầng</td>
-        <td class="cat-content">OpenTofu, Terragrunt, Bicep, Terraform, Podman (rootless OCI), Docker Compose; Đa đám mây Azure (Functions isolated, Service Bus, Blob, Event Grid, Key Vault, Entra ID SSO) & AWS (ECS, S3, RDS, Aurora MySQL, Redshift DWH, ALB, CloudFront, WAF, SQS, Lambda, Batch)</td>
+        <td class="cat-content">OpenTofu, Terragrunt, Bicep, Terraform, Podman (rootless OCI), Docker Compose; Đa đám mây Azure (Functions isolated, Service Bus, Blob, Event Grid, Key Vault, Entra ID SSO, Application Insights, Log Analytics) & AWS (ECS, S3, RDS, Aurora MySQL, Redshift DWH, ALB, CloudFront, WAF, SQS, Lambda, Batch, CloudWatch)</td>
       </tr>
       <tr>
         <td class="cat-name">Kiến trúc & An toàn Thông tin</td>
@@ -710,6 +710,10 @@
       <tr>
         <td class="cat-name">Công cụ &amp; Tài liệu Kỹ thuật</td>
         <td class="cat-content">WebAssembly (Rust), phân tích SQL DDL, sinh sơ đồ ERD, mdBook, tự động build và kiểm tra liên kết tài liệu</td>
+      </tr>
+      <tr>
+        <td class="cat-name">Ngoại ngữ</td>
+        <td class="cat-content">Tiếng Anh (Thành thạo — thuyết trình kiến trúc, tư vấn khách hàng và làm việc từ xa quốc tế), Tiếng Việt (Bản ngữ)</td>
       </tr>
     </table>
 
@@ -745,9 +749,10 @@
           <li><strong>Luồng Webhook Tiếp nhận Trạng thái (Lifecycle Webhook):</strong> Xây dựng HTTP Functions tiếp nhận webhook trạng thái từ PDP; kiểm thực chữ ký HMAC-SHA256 trên raw body bằng thuật toán thời gian bất biến (constant-time check); enqueue vào Azure Service Bus session queue (<code>einvoice-lifecycle</code>) để đảm bảo thứ tự xử lý, chống trùng lặp dữ liệu và xử lý hàng đợi chết (DLQ).</li>
           <li><strong>Đồng bộ Danh mục & Polling Dự phòng:</strong> Triển khai Timer-triggered Functions tự động đối soát và polling định kỳ phòng sự cố thất lạc webhook; đồng bộ danh mục doanh nghiệp giữa D365 OData và Directory API của đối tác PDP.</li>
           <li><strong>Hạ tầng Đám mây Zero-Trust & Bicep IaC:</strong> Tự động hóa 100% hạ tầng Azure trên các môi trường LAB, DEV và PROD bằng Bicep IaC; xác thực hoàn toàn qua User-Assigned Managed Identity và Key Vault reference, loại bỏ hoàn toàn connection string hoặc secret tĩnh. Xây dựng pipeline CI/CD trên Azure DevOps.</li>
+          <li><strong>Giám sát &amp; Cảnh báo (Observability):</strong> Tự động hóa Application Insights, Log Analytics, workbook theo dõi luồng hóa đơn và 9 luật cảnh báo qua Bicep (DLQ Service Bus/Event Grid, ngoại lệ xử lý, lỗi xoay vòng token, healthcheck, lỗi giao nhận/đối soát webhook và độ trễ <code>ReceiveLifecycle</code> p95 &gt; 3 giây).</li>
           <li><strong>Độ Tin cậy & Kiểm thử:</strong> Ứng dụng chính sách phục hồi Polly (exponential backoff, jitter, tôn trọng Retry-After); xây dựng bộ kiểm thử tự động toàn diện với xUnit, Moq, Azurite emulator, Service Bus emulator và MockServer.</li>
         </ul>
-        <div class="tech-pill-row">Công nghệ: C# (.NET 8), Azure Functions (isolated worker), Azure Service Bus (sessions, DLQ), Azure Blob Storage, Event Grid, Key Vault, Managed Identity, Dynamics 365 F&O, Lasernet, Factur-X, Bicep, Polly, xUnit, Azure DevOps</div>
+        <div class="tech-pill-row">Công nghệ: C# (.NET 8), Azure Functions (isolated worker), Azure Service Bus (sessions, DLQ), Azure Blob Storage, Event Grid, Key Vault, Managed Identity, Application Insights, Log Analytics, Dynamics 365 F&O, Lasernet, Factur-X, Bicep, Polly, xUnit, Azure DevOps</div>
       </div>
 
       <!-- Project 2 -->

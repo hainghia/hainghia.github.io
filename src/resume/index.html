@@ -689,7 +689,7 @@
       </tr>
       <tr>
         <td class="cat-name">Cloud & Infrastructure</td>
-        <td class="cat-content">OpenTofu, Terragrunt, Bicep, Terraform, Podman (rootless OCI), Docker Compose; Multi-Cloud Azure (Functions isolated, Service Bus, Blob, Event Grid, Key Vault, Entra ID SSO) & AWS (ECS, S3, RDS, Aurora MySQL, Redshift DWH, ALB, CloudFront, WAF, SQS, Lambda, Batch)</td>
+        <td class="cat-content">OpenTofu, Terragrunt, Bicep, Terraform, Podman (rootless OCI), Docker Compose; Multi-Cloud Azure (Functions isolated, Service Bus, Blob, Event Grid, Key Vault, Entra ID SSO, Application Insights, Log Analytics) & AWS (ECS, S3, RDS, Aurora MySQL, Redshift DWH, ALB, CloudFront, WAF, SQS, Lambda, Batch, CloudWatch)</td>
       </tr>
       <tr>
         <td class="cat-name">Architecture & Security</td>
@@ -710,6 +710,10 @@
       <tr>
         <td class="cat-name">Developer Tools &amp; Documentation</td>
         <td class="cat-content">WebAssembly (Rust), SQL DDL parsing, ERD generation, mdBook, documentation build and link validation</td>
+      </tr>
+      <tr>
+        <td class="cat-name">Spoken Languages</td>
+        <td class="cat-content">English (Fluent — technical architecture reviews, client consulting, async remote collaboration), Vietnamese (Native)</td>
       </tr>
     </table>
 
@@ -745,9 +749,10 @@
           <li><strong>Lifecycle Webhook Ingestion:</strong> Built high-resilience HTTP Functions receiving status webhooks; implemented constant-time HMAC-SHA256 signature verification; enqueued into Azure Service Bus session queue (<code>einvoice-lifecycle</code>) for strict order preservation, deduplication, and DLQ handling.</li>
           <li><strong>Directory Sync & Fallback Polling:</strong> Created Timer-triggered Functions for automated periodic status reconciliation and directory synchronization between D365 OData and PDP Directory API.</li>
           <li><strong>Zero-Trust Cloud IaC:</strong> Automated 100% of Azure infrastructure across LAB, DEV, and PROD using Bicep IaC with User-Assigned Managed Identity and Key Vault references, eliminating connection strings. Configured Azure DevOps CI/CD.</li>
+          <li><strong>Observability &amp; Alerting:</strong> Provisioned Azure Application Insights, Log Analytics, an E-Invoicing health workbook, and 9 automated Bicep alert rules covering Service Bus and Event Grid DLQs, processing exceptions, token refresh failures, healthcheck probes, webhook delivery/reconcile errors, and <code>ReceiveLifecycle</code> p95 latency (&gt; 3s).</li>
           <li><strong>Resilience & Testing:</strong> Applied Polly policies (exponential backoff, jitter, Retry-After compliance); engineered test suites with xUnit, Moq, Azurite emulator, Service Bus emulator, and MockServer for E2E verification.</li>
         </ul>
-        <div class="tech-pill-row">Stack: C# (.NET 8), Azure Functions (isolated worker), Azure Service Bus (sessions, DLQ), Azure Blob Storage, Event Grid, Key Vault, Managed Identity, Dynamics 365 F&O, Lasernet, Factur-X, Bicep, Polly, xUnit, Azure DevOps</div>
+        <div class="tech-pill-row">Stack: C# (.NET 8), Azure Functions (isolated worker), Azure Service Bus (sessions, DLQ), Azure Blob Storage, Event Grid, Key Vault, Managed Identity, Application Insights, Log Analytics, Dynamics 365 F&O, Lasernet, Factur-X, Bicep, Polly, xUnit, Azure DevOps</div>
       </div>
 
       <!-- Project 2 -->
