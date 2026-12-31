@@ -74,3 +74,32 @@ def test_reject_non_pdf_output(tmp_path: Path) -> None:
     )
     assert result.returncode != 0
     assert output.read_text(encoding="utf-8") == "Giữ nguyên"
+
+
+def test_export_custom_source(tmp_path: Path) -> None:
+    source = tmp_path / "custom.html"
+    source.write_text("<p>Custom resume</p>", encoding="utf-8")
+    output = tmp_path / "custom.pdf"
+    subprocess.run(
+        [sys.executable, str(SCRIPT), str(output), "--source", str(source)],
+        env=_get_env(),
+        check=True,
+    )
+    text = "\n".join(page.extract_text() for page in PdfReader(output).pages)
+    assert "Custom resume" in text
+    assert "dynamics 365" not in text.lower()
+
+
+def test_reject_missing_source(tmp_path: Path) -> None:
+    source = tmp_path / "missing.html"
+    output = tmp_path / "custom.pdf"
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(output), "--source", str(source)],
+        env=_get_env(),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "missing.html" in result.stderr
+    assert not output.exists()

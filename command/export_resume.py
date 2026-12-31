@@ -18,6 +18,12 @@ def main() -> None:
         default=None,
         help="Ngôn ngữ xuất CV (mặc định suy luận từ output name hoặc 'en')",
     )
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=None,
+        help="File HTML dùng thay CV mặc định trong src/resume",
+    )
     args = parser.parse_args()
     output = args.output.resolve()
 
@@ -32,7 +38,10 @@ def main() -> None:
             lang = "en"
 
     source_dir = Path(__file__).resolve().parents[1] / "src/resume"
-    source = source_dir / ("index_vi.html" if lang == "vi" else "index.html")
+    default_source = source_dir / ("index_vi.html" if lang == "vi" else "index.html")
+    source: Path = (args.source or default_source).resolve()
+    if not source.is_file():
+        parser.error(f"Không thấy file HTML nguồn: {source}")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     content = re.sub(
